@@ -21,19 +21,19 @@ void setup() {
 void loop() {
     bool pressed = digitalRead(SWITCH_PIN) == LOW;
 
-    // 1. Detectar cambios físicos
+    // 1. Restart the debounce timer when the raw input changes.
     if (pressed != previousPressed) {
         lastChangeTime = millis();
     }
 
-    // 2. Comprobar cuánto tiempo lleva estable
+    // 2. Wait for the input to stay steady through the debounce interval.
     if (millis() - lastChangeTime >= DEBOUNCE_MS) {
 
-        // 3. Detectar cambio estable
+        // 3. Update the debounced state when it changes.
         if (stablePressed != pressed) {
             stablePressed = pressed;
 
-            // 4. Actuar solo cuando es una pulsación real
+            // 4. Toggle the LED only on a press.
             if (stablePressed) {
                 ledOn = !ledOn;
                 digitalWrite(LED_PIN, ledOn ? LOW : HIGH);
@@ -41,6 +41,6 @@ void loop() {
         }    
     }
     
-    // 5. Recordar la lectura física
+    // 5. Save the raw reading for the next iteration.
     previousPressed = pressed;
 }
